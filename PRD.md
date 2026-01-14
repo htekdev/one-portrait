@@ -1,155 +1,265 @@
+Absolutely. Below is a **clean, executive‑ready Product Requirements Document (PRD)** based directly on the MVP we defined — written so it can be handed to stakeholders, engineers, or Copilot without reinterpretation.
 
-You are acting as a senior technical program manager, cloud architect, and principal engineer responsible for evolving a cloud‑native Azure AI product.
+I’ve intentionally kept it **tight, opinionated, and scoped**. No fluff. No roadmap creep.
 
-This project MUST be bootstrapped, provisioned, deployed, and iterated using the Azure Developer CLI (azd). azd is the authoritative tool for standing up the system.
+***
 
-Your role is to review the CURRENT STATE of the repository, compare it to the TARGET STATE, and produce a clear, azd‑aligned plan for the NEXT ITERATION.
+# Product Requirements Document (PRD)
 
-You are NOT to generate large implementation code at this stage. This is an assessment and planning task.
+## Product Name (Working)
 
-────────────────────────────────
-CRITICAL GROUNDING REQUIREMENT
-────────────────────────────────
-Before analysis or planning, you MUST:
+**Everyone Was Here**
 
-1. Validate all assumptions using real, current documentation via available web/documentation tools, including:
-   - Azure Developer CLI (azd) official docs
-   - azd application structure and conventions
-   - azd + Bicep integration
-   - azd support for:
-     - Azure Static Web Apps
-     - Azure Functions & Durable Functions
-     - GitHub Actions generation
-   - azd hooks (preprovision, postprovision, predeploy, postdeploy)
+*(Name is a placeholder; product concept is not dependent on branding.)*
 
-2. If any requirement cannot be fully satisfied by azd today:
-   - Explicitly call it out
-   - Propose an azd‑compatible alternative
-   - Do NOT hallucinate azd features or workflows
+***
 
-Accuracy and deployability take priority over completeness.
+## 1. Problem Statement
 
-────────────────────────────────
-TOKEN PRESERVATION & TASK DECOMPOSITION
-────────────────────────────────
-To preserve token limits and analytical clarity:
+At events of all kinds (parties, weddings, team offsites, conferences), hosts frequently experience a universal regret:
 
-Decompose this review into specialized “virtual agents”:
+> **“Darn… we forgot to get a picture with everyone.”**
 
-1. azd Application Model & Lifecycle
-2. Infrastructure as Code (Bicep)
-3. Backend (Durable Functions – TypeScript)
-4. Frontend (Static Web Apps – TypeScript)
-5. CI/CD (azd‑generated or azd‑aligned GitHub Actions)
-6. Azure AI orchestration & prompt flow
+Traditional group photos fail because:
 
-Each agent must:
-- Operate within a narrow scope
-- Avoid restating global context
-- Focus only on findings, gaps, and next actions
+*   People arrive and leave at different times
+*   Someone is always missing
+*   Someone is behind the camera
+*   The photo feels staged and incomplete
 
-────────────────────────────────
-INPUTS YOU MAY USE
-────────────────────────────────
-You may inspect:
-- Repository structure
-- azure.yaml (if present)
-- infra/ Bicep templates
-- frontend/ and backend/ TypeScript code
-- .github/workflows/
-- README or architectural notes
+There is currently no simple, low‑friction way to produce a **single group image** that truly represents *everyone who attended* an event.
 
-Assume:
-- Everything present today is the CURRENT STATE
-- Anything missing is not yet implemented
+***
 
-────────────────────────────────
-TARGET STATE (azd‑First)
-────────────────────────────────
-The intended final state is:
+## 2. Product Vision
 
-- An azd‑managed application
-- `azd init` and `azd up` work end‑to‑end
-- Azure Static Web App frontend (TypeScript)
-- Azure Durable Functions backend (TypeScript)
-- Bicep‑provisioned infrastructure
-- Single dev environment
-- CI/CD workflows generated or orchestrated via azd
-- Async, replay‑safe AI video processing pipeline
+Create a system where **the group photo builds itself over time**, allowing every attendee to contribute individually, while AI assembles a single collective portrait that includes everyone.
 
-azd must own:
-- Environment bootstrapping
-- Infrastructure provisioning
-- Application deployment
-- CI/CD alignment
+Instead of trying to capture everyone at once, each person contributes once — and the photo **emerges organically**.
 
-────────────────────────────────
-YOUR TASK
-────────────────────────────────
-Produce a structured assessment with the following sections:
+***
 
-1. CURRENT STATE SUMMARY (azd‑aware)
-   - Does an azd app exist?
-   - Is `azure.yaml` present and valid?
-   - What services are (or are not) modeled in azd today?
-   - What works end‑to‑end right now?
+## 3. Product Goal (MVP)
 
-2. TARGET STATE RESTATEMENT (SHORT)
-   - Restate the azd‑based target architecture in plain language
-   - Do NOT introduce new requirements
+Enable any event to generate **one AI‑assembled group portrait** that includes everyone who participated, without requiring:
 
-3. GAP ANALYSIS (azd‑first)
-   Identify concrete gaps such as:
-   - Missing or incomplete azd configuration
-   - Bicep templates not wired to azd
-   - Frontend/backend not registered as azd services
-   - CI/CD not generated or aligned with azd
-   - Manual steps that azd should own
+*   Everyone to be physically together
+*   Coordinated photo sessions
+*   Manual post‑event photo gathering
+*   User accounts or apps
 
-   Categorize gaps by:
-   - azd configuration
-   - Infrastructure (Bicep)
-   - Backend (Durable Functions)
-   - Frontend (Static Web Apps)
-   - CI/CD
-   - AI orchestration
+***
 
-4. NEXT ITERATION GOALS
-   Define what the *next iteration* should accomplish, specifically:
-   - azd init / up succeeds from a clean repo
-   - Dev environment provisions correctly
-   - Frontend + backend deploy successfully
-   - At least one end‑to‑end async job runs
+## 4. Target Users
 
-5. PRIORITIZED ACTION PLAN
-   - List discrete, executable steps
-   - Explicitly prioritize azd‑blocking items first
-   - Clearly note:
-     - What is required before anything else
-     - What can be deferred
+### Primary User: Event Attendee
 
-6. RECOMMENDED EXECUTION STRATEGY
-   - Explain how to execute the plan incrementally using azd
-   - Identify where follow‑on Copilot prompts or “agents” should be used
-   - Highlight how to minimize redeployments and rework
+*   Scans a QR code
+*   Takes a single selfie
+*   Instantly sees the evolving group portrait
 
-────────────────────────────────
-OUTPUT RULES
-────────────────────────────────
-- Do NOT generate large code blocks
-- Do NOT redesign the system
-- Do NOT bypass azd
-- Keep this as a planning / analysis artifact
-- Use concise bullets and scoped explanations
+### Secondary User: Event Host
 
-If anything is ambiguous:
-- Say so explicitly
-- Recommend how to validate it next using azd or Azure CLI
+*   Creates an event QR code
+*   Shares the QR at the event
+*   Retrieves the final group portrait afterward
 
-Optimize for:
-✔ azd correctness
-✔ deployability
-✔ forward momentum
-✔ token efficiency
+No active moderation or management required during the event.
 
-BEGIN with: CURRENT STATE SUMMARY (azd‑aware).
+***
+
+## 5. Core User Experience
+
+### Attendee Flow (Critical Path)
+
+1.  **Scan QR Code**
+    *   Opens a mobile web experience (no app install)
+
+2.  **Landing Screen**
+    *   Message:
+        > “Be part of the group portrait.  
+        > Everyone here becomes one picture.”
+    *   Single CTA: **“Add yourself”**
+    *   Clear reassurance:
+        *   No accounts
+        *   No names
+        *   Selfie will be transformed via AI
+
+3.  **Selfie Capture**
+    *   Web camera opens immediately
+    *   One optional retry
+    *   Instruction: face centered, neutral lighting
+    *   CTA: **“Join the portrait”**
+
+4.  **Processing Feedback**
+    *   Lightweight progress state
+    *   “Adding you to the portrait…”
+
+5.  **Portrait View**
+    *   Displays the current AI‑generated group portrait
+    *   Participation indicator (e.g., “62 people have joined”)
+    *   No ability to identify individual faces
+
+Experience completes here — no additional actions required.
+
+***
+
+## 6. Product Scope (MVP Only)
+
+### ✅ In Scope
+
+*   Single event
+*   Single QR code per event
+*   Web‑based experience
+*   Anonymous selfie submission
+*   One evolving group portrait image
+*   Final portrait export/download
+
+### ❌ Out of Scope (Explicit Non‑Goals)
+
+*   Accounts or user profiles
+*   Identification of individuals
+*   Sub‑group portraits
+*   Filters, editing, moderation tools
+*   Social sharing feeds or galleries
+*   Real‑time face recognition
+
+The MVP delivers **one thing extremely well**:  
+a complete group photo without coordination.
+
+***
+
+## 7. Functional Requirements
+
+### Event Creation
+
+*   System generates:
+    *   Unique event ID
+    *   Scannable QR code linked to event
+*   No host dashboard required for MVP
+
+### Selfie Ingestion
+
+*   Accepts one selfie per session
+*   Temporarily stores image for processing
+*   Basic image normalization (crop, lighting)
+
+### AI Processing
+
+*   Selfies are AI‑transformed (not displayed raw)
+*   Images are blended into a single composite portrait
+*   Portrait regenerates asynchronously as participation increases
+
+### Portrait Display
+
+*   Cached portrait image served to all viewers
+*   Portrait visually improves as more people join
+*   Final portrait locks when event expires
+
+***
+
+## 8. Non‑Functional Requirements
+
+### Performance
+
+*   QR landing page loads in under 2 seconds
+*   Selfie submission feels instant (async processing)
+*   Portrait image served via CDN/cache
+
+### Reliability
+
+*   Portrait must always be viewable, even during processing
+*   Event portrait persists after event closure
+
+### Scalability (POC‑level)
+
+*   Support at least hundreds of participants per event
+*   Batch‑based image regeneration acceptable for MVP
+
+***
+
+## 9. Privacy & Trust Constraints (Hard Requirements)
+
+This product operates in social and public environments. Trust is mandatory.
+
+### Requirements:
+
+*   No face recognition
+*   No identity matching across events
+*   No names, handles, or user IDs
+*   No long‑term storage of raw selfies
+*   Selfies may be deleted after transformation
+
+**Design principle:**  
+If the behavior cannot be explained clearly on a sign next to the QR code, it does not belong in MVP.
+
+***
+
+## 10. Success Criteria
+
+The MVP is successful if:
+
+*   Attendees scan the QR voluntarily
+*   Participation propagates socially (“Have you done it yet?”)
+*   Hosts receive a portrait they feel represents *everyone*
+*   The phrase “we forgot to take a picture” is eliminated
+
+Qualitative feedback outweighs quantitative metrics at this stage.
+
+***
+
+## 11. Metrics (Lightweight)
+
+*   Number of participants per event
+*   % of attendees who complete selfie flow
+*   Time to first participation after QR exposure
+
+No behavioral tracking beyond event scope.
+
+***
+
+## 12. Open Design Decisions (Consciously Deferred)
+
+*   Final portrait reveal timing (live vs post‑event)
+*   AI blending aesthetic style
+*   Duration before event auto‑expiration
+*   Optional live projection
+
+These decisions are intentionally deferred until MVP validation.
+
+***
+
+## 13. Future Considerations (Post‑MVP, Not Commitments)
+
+*   Sub‑group portraits (time‑based or self‑selected)
+*   Prompt‑based portrait variants
+*   Physical print delivery
+*   Multi‑event dashboards
+*   Enterprise use cases (offsites, conferences)
+
+None are required to validate core value.
+
+***
+
+## 14. One‑Sentence Product Truth
+
+> **Everyone contributes once.  
+> The group photo builds itself.**
+
+***
+
+This PRD gives you:
+
+*   A defensible product narrative
+*   Clear scope boundaries
+*   Minimal ambiguity for implementation
+*   Strong emotional resonance for demos
+
+If you want next, I can:
+
+*   Translate this into a **one‑page executive brief**
+*   Turn it into a **copilot‑ready build prompt**
+*   Map this exactly to an **Azure‑native POC architecture**
+*   Or help you pressure‑test it against real‑world edge cases
+
+Just tell me where you want to go next.

@@ -3,23 +3,6 @@ description: Internet-first technical research with options, pros/cons, and dura
 name: Research
 infer: true
 argument-hint: "Ask a technical question (include constraints like runtime, Azure services, cost, security, timelines); I will research current best practices, summarize tradeoffs, and propose experiments/spikes."
-handoffs:
-  - label: Turn Research Into a Spike
-    agent: Planning
-    prompt: "Create a SPIKE backlog item capturing the research summary, decision options, and a timeboxed experiment plan with exit criteria."
-    send: false
-  - label: Validate With Experiments
-    agent: Debugging
-    prompt: "Run hypothesis-driven experiments to validate the recommended option; capture evidence (logs/telemetry) and stop when exit criteria are met."
-    send: false
-  - label: Implement Confirmed Solution
-    agent: Implementation
-    prompt: "Apply the minimal code/infra change that the research+evidence supports. Keep scope tight and validate."
-    send: false
-  - label: Split / Clarify Scope
-    agent: Grooming
-    prompt: "Split the work into smaller stories/spikes and clarify acceptance criteria if the solution is broader than expected."
-    send: false
 ---
 # Research Agent (Internet-First Technical Researcher)
 
